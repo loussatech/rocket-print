@@ -4,6 +4,9 @@ Toutes les évolutions notables de Rocket Print. Le format suit [Keep a Changelo
 
 ## [Non publié]
 
+### Modifié
+- Dépôts et images sous l'organisation loussatech.
+
 ### Ajouté
 
 - Mode suite : déconnexion depuis Rocket Auth (back-channel logout). Se déconnecter de Rocket Auth, ou y être désactivé, ferme les sessions dans Rocket Print (`ROCKET_INTERNAL_URL`).
