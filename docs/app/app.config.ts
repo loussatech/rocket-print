@@ -7,6 +7,6 @@ export default defineAppConfig({
   },
   site: {
     title: 'Rocket Print',
-    repository: 'https://github.com/fayouz/rocket-print',
+    repository: 'https://github.com/loussatech/rocket-print',
   },
 })

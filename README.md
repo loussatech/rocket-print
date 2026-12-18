@@ -1,6 +1,6 @@
 # Rocket Print
 
-Impression vers les imprimantes de l'entreprise, depuis le navigateur ou depuis vos applications : partages **Windows / Samba**, imprimantes réseau et files **CUPS** en **IPP**, files d'impression asynchrones avec reprises et suivi. Brique du Middleware Rocket, sur la même stack que [Rocket Mailer](https://github.com/fayouz/rocket-mailer), [Rocket Auth](https://github.com/fayouz/rocket-auth) et [Rocket Cloud](https://github.com/fayouz/rocket-cloud).
+Impression vers les imprimantes de l'entreprise, depuis le navigateur ou depuis vos applications : partages **Windows / Samba**, imprimantes réseau et files **CUPS** en **IPP**, files d'impression asynchrones avec reprises et suivi. Brique du Middleware Rocket, sur la même stack que [Rocket Mailer](https://github.com/loussatech/rocket-mailer), [Rocket Auth](https://github.com/loussatech/rocket-auth) et [Rocket Cloud](https://github.com/loussatech/rocket-cloud).
 
 | Dossier | Stack |
 |---|---|
@@ -9,7 +9,7 @@ Impression vers les imprimantes de l'entreprise, depuis le navigateur ou depuis 
 | `docs/` | Site de documentation (Nuxt UI + Nuxt Content), avec le changelog sur `/changelog` : `cd docs && npm install && npm run dev`, puis http://localhost:3301 |
 | `docker/print-server/` | Serveur d'impression Samba de la démo |
 
-Le socle commun (comptes, LDAP, SSO, applications, tableau de bord, mises à jour, modes autonome et suite) vient de **[rocket-core](https://github.com/fayouz/rocket-core)** : le bundle Symfony `rocket/core-bundle` (Composer) et le layer Nuxt `@rocket/core` (npm). Pour travailler sur les deux à la fois : `ROCKET_CORE_LAYER=../../rocket-core/nuxt npm run dev` côté front, et un dépôt `path` Composer côté backend.
+Le socle commun (comptes, LDAP, SSO, applications, tableau de bord, mises à jour, modes autonome et suite) vient de **[rocket-core](https://github.com/loussatech/rocket-core)** : le bundle Symfony `rocket/core-bundle` (Composer) et le layer Nuxt `@rocket/core` (npm). Pour travailler sur les deux à la fois : `ROCKET_CORE_LAYER=../../rocket-core/nuxt npm run dev` côté front, et un dépôt `path` Composer côté backend.
 
 ## Démarrage rapide
 
@@ -81,7 +81,7 @@ curl -X POST https://print.exemple.com/api/print-jobs \
 
 `.github/workflows/ci.yml` :
 - à chaque push et pull request : lint du container, validation du schéma Doctrine, PHPUnit, puis ESLint, typecheck et build du front et de la documentation ; la démo complète est lancée et on y imprime sur le serveur Samba ;
-- sur `main`, `develop` et les tags `v*` : images `ghcr.io/fayouz/rocket-print-api` et `ghcr.io/fayouz/rocket-print-front`.
+- sur `main`, `develop` et les tags `v*` : images `ghcr.io/loussatech/rocket-print-api` et `ghcr.io/loussatech/rocket-print-front`.
 
 Le worker utilise l'image API avec `php bin/console messenger:consume async scheduler_default`.
 
